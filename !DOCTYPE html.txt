@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Devla!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-primary: #f472b6;
+            --pink-dark: #db2777;
+        }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #fff5f7 0%, #fce7f3 100%); 
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .font-birthday { font-family: 'Dancing Script', cursive; }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .fade-in-scale { animation: fadeInScale 1s ease-out forwards; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Candle Flame */
+        .flame {
+            width: 15px;
+            height: 25px;
+            background: #ffae00;
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto;
+            animation: flicker 0.1s infinite alternate;
+            filter: blur(1px);
+            box-shadow: 0 0 10px #ffae00;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-1deg); }
+            100% { transform: scale(1.1) rotate(1deg); }
+        }
+
+        .hidden-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .show-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .curtain {
+            position: fixed;
+            inset: 0;
+            background: #fdf2f8;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 1s ease-in-out;
+        }
+
+        .btn-celebrate {
+            background: linear-gradient(to right, #f472b6, #db2777);
+            transition: all 0.3s ease;
+        }
+
+        .btn-celebrate:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(244, 114, 182, 0.4);
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center p-4">
+
+    <!-- Intro Curtain -->
+    <div id="curtain" class="curtain">
+        <div class="text-center p-8 fade-in-scale">
+            <div class="text-6xl mb-6">🎁</div>
+            <h1 class="font-birthday text-4xl text-pink-600 mb-6">Ada kiriman spesial untukmu...</h1>
+            <button onclick="startCelebration()" class="btn-celebrate text-white px-8 py-3 rounded-full font-semibold shadow-lg">
+                Buka Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="fixed top-10 left-10 text-4xl opacity-20 select-none animate-float">✨</div>
+    <div class="fixed top-40 right-10 text-4xl opacity-20 select-none animate-float" style="animation-delay: 1s">🎈</div>
+    <div class="fixed bottom-20 left-10 text-4xl opacity-20 select-none animate-float" style="animation-delay: 2s">🌸</div>
+    <div class="fixed bottom-10 right-20 text-4xl opacity-20 select-none animate-float" style="animation-delay: 0.5s">💖</div>
+
+    <!-- Main Card -->
+    <main id="mainCard" class="max-w-2xl w-full glass p-8 md:p-12 rounded-[40px] shadow-2xl text-center fade-in-scale opacity-0">
+        
+        <!-- Interactive Cake -->
+        <div id="cakeContainer" class="relative cursor-pointer mb-8 inline-block" onclick="blowCandle()">
+            <div id="flame" class="flame mb-1"></div>
+            <div class="text-7xl animate-float select-none">🎂</div>
+            <p id="cakeHint" class="text-xs text-pink-400 mt-2 animate-pulse">Klik lilin untuk meniup!</p>
+        </div>
+        
+        <h1 class="font-birthday text-4xl md:text-6xl text-pink-600 mb-2">
+            Happy Birthday,
+        </h1>
+        <h2 class="font-birthday text-3xl md:text-5xl text-pink-500 mb-6">
+            Devla Faykara El Rahmania
+        </h2>
+        
+        <div class="w-24 h-1.5 bg-gradient-to-right from-pink-200 to-pink-400 mx-auto mb-10 rounded-full"></div>
+
+        <!-- Messages revealed sequentially -->
+        <div class="space-y-8 text-gray-700 italic leading-relaxed text-base md:text-lg">
+            <p class="fade-in-message">
+                "Selamat ulang tahun untuk seseorang yang kehadirannya selalu membawa kehangatan. Di hari yang spesial ini, semoga dunia memberikan kembali semua kebaikan yang selama ini kamu pancarkan."
+            </p>
+            
+            <p class="fade-in-message delay-1">
+                "Barakallah fii umrik, <strong>Devla</strong>. Semoga setiap langkahmu selalu dijaga, setiap doamu dikabulkan, dan setiap usahamu membuahkan hasil yang manis."
+            </p>
+            
+            <p class="font-semibold text-pink-500 not-italic sparkle text-xl">
+                "Teruslah bersinar dengan caramu sendiri."
+            </p>
+        </div>
+
+        <!-- Footer Message -->
+        <div class="mt-12 pt-8 border-t border-pink-100">
+            <p class="text-pink-400 text-sm font-medium tracking-widest uppercase">With Love,</p>
+            <p class="text-3xl font-birthday text-pink-600 mt-2">Seseorang yang Selalu Mengagumimu</p>
+        </div>
+    </main>
+
+    <footer class="mt-12 mb-8 text-pink-400/60 text-xs tracking-[0.2em] uppercase text-center">
+        Special Day &bull; Devla's Day &bull; 2026
+    </footer>
+
+    <script>
+        function startCelebration() {
+            // Hide curtain
+            document.getElementById('curtain').style.transform = 'translateY(-100%)';
+            
+            // Show main card
+            const mainCard = document.getElementById('mainCard');
+            mainCard.classList.remove('opacity-0');
+            
+            // Initial confetti
+            fireConfetti();
+        }
+
+        function fireConfetti() {
+            const duration = 3 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f472b6', '#ffffff', '#db2777']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#f472b6', '#ffffff', '#db2777']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+
+        function blowCandle() {
+            const flame = document.getElementById('flame');
+            const hint = document.getElementById('cakeHint');
+            
+            if (flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                hint.innerText = 'Make a wish! ✨';
+                hint.classList.remove('animate-pulse');
+                
+                // Big celebration
+                confetti({
+                    particleCount: 150,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#f472b6', '#fb7185', '#fda4af']
+                });
+
+                // Trigger a "Thank you" or extra effect
+                setTimeout(() => {
+                    hint.innerText = 'Wishes do come true! 💖';
+                }, 2000);
+            }
+        }
+
+        // Add some random heart floaters
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-5vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = '0.6';
+            heart.style.zIndex = '0';
+            heart.style.transition = 'transform 4s linear, opacity 4s linear';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.transform = `translateY(-110vh) translateX(${Math.random() * 100 - 50}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        setInterval(createHeart, 2000);
+    </script>
+</body>
+</html>
